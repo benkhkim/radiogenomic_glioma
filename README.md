@@ -5,7 +5,7 @@
 
 Reproducible code for: *Reproducibility of feature-importance rankings in MRI-based radiogenomic models of histologically lower-grade diffuse glioma: an exploratory sample-size analysis.*
 
-This code is provided for peer review and will be made publicly available on GitHub upon acceptance of the manuscript.
+
 
 ## Data
 
@@ -36,8 +36,6 @@ python src/07_sample_size_stability.py .                                      # 
 python src/03_permutation_and_comparison.py .                                 # permutation tests, paired AUC bootstrap
 python src/08_explainer_comparison.py .                                       # alternative importance measures, grouped SHAP
 python src/09_sample_size_planner.py reproduce .                              # sample-size planner applied to this cohort
-python src/04_figures.py . <kaggle_3m_dir>                                    # Figures 1-5 and Supplementary Fig. S1 (Figure 1 only if <kaggle_3m_dir> exists)
-python src/06_supplementary_tables.py .                                       # Supplementary_Tables.xlsx (S1-S8)
 ```
 
 Sensitivity and validation analyses (results in `results_sensitivity/`):
@@ -53,8 +51,6 @@ python src/10_sensitivity_analyses.py . labels                                  
 python src/10_sensitivity_analyses.py . explainsets                              # full cohort vs common/separate held-out vs own training sample
 python src/10_sensitivity_analyses.py . limits <task> <LR|RF>                    # complete sequences, spacing-independent features, feature groups
 python src/10_sensitivity_analyses.py . outer <task> <LR|RF> 50                  # patient-level bootstrap of splitting and curve fitting
-python src/11_sensitivity_figures.py .                                           # Fig. 6A-D and Supplementary Figs. S2-S4
-python src/12_sensitivity_tables.py .                                            # adds Tables S9-S15 to Supplementary_Tables.xlsx
 ```
 
 `<task>` is one of IDHwt, Codel, RNA_R2, Grade3.
@@ -80,9 +76,4 @@ It prints the single-patient reliability (r1), the required n per sample for eac
 ## Outputs
 
 - `data/`: clinical/genomic table, molecular labels, radiomic features
-- `results/`: all result tables (performance, LOSO, permutation, univariable, SHAP stability, sample size)
-- `figures/panels/`: figures as submitted, one 600 dpi TIFF per panel in manuscript order (Fig1A–C, Fig2A–D, Fig3A–B, Fig4A–D, Fig5, Fig6A–D) and Supplementary Fig. S1 (FigS1), with PNG previews; `figures/` and `figures/submission/`: the same content as combined multi-panel figures (PNG, TIFF and EPS)
-- `results_sensitivity/`: sensitivity and validation analyses; `figures/panels_sensitivity/`: Fig. 6A–D and Supplementary Figs. S2–S4
-- `Supplementary_Tables.xlsx`: Tables S1–S15 (S7c: sample-size planner output; S9–S15: sensitivity and validation analyses)
-
 All seeds are fixed; re-running `01` reproduces the feature table exactly.
